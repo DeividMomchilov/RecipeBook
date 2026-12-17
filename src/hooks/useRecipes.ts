@@ -1,14 +1,15 @@
 import { useState, useMemo } from "react";
 import { recipesData } from "../data/recipesData";
+import type { FilterOption } from "../types/recipe";
 
-export function useRecipes(favorites) {
-  const [filter, setFilter] = useState("Всички");
+export function useRecipes(favorites: number[]) {
+  const [filter, setFilter] = useState<FilterOption>("Всички");
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const [openRecipeById, setOpenRecipeById] = useState({});
+  const [openRecipeById, setOpenRecipeById] = useState<Record<number, boolean>>({});
   const PAGE_SIZE = 10;
 
-  const categories = useMemo(() => {
+  const categories = useMemo<FilterOption[]>(() => {
     const unique = Array.from(new Set(recipesData.map((r) => r.cat)));
     return ["Всички", "Любими", ...unique];
   }, []);
@@ -43,17 +44,17 @@ export function useRecipes(favorites) {
     return searchedRecipes.slice(start, start + PAGE_SIZE);
   }, [searchedRecipes, currentPage]);
 
-  const handleSetFilter = (newFilter) => {
+  const handleSetFilter = (newFilter: FilterOption) => {
     setFilter(newFilter);
     setCurrentPage(1);
   };
 
-  const handleSetSearchTerm = (term) => {
+  const handleSetSearchTerm = (term: string) => {
     setSearchTerm(term);
     setCurrentPage(1);
   };
 
-  const toggleRecipe = (id) => {
+  const toggleRecipe = (id: number) => {
     setOpenRecipeById((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
