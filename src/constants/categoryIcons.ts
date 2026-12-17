@@ -1,3 +1,5 @@
+import type { Category } from "../types/recipe";
+
 export const categoryIcons = {
   Всички: "📋",
   Салати: "🥗",
@@ -9,4 +11,4 @@ export const categoryIcons = {
   Разядки: "🫙",
   Закуски: "🍳",
   Мезета: "🥓",
-};
+} satisfies Record<Category | "Всички", string>;

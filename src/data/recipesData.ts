@@ -1,4 +1,6 @@
-export const recipesData = [
+import type { Recipe } from "../types/recipe";
+
+export const recipesData: Recipe[] = [
   {
     id: 1,
     title: "Шопска Салата",
