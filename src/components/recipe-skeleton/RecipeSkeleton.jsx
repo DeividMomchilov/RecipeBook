@@ -1,5 +1,3 @@
-import { motion } from "framer-motion";
-
 export default function RecipeSkeleton() {
   return (
     <div className="col-md-6 mb-4">

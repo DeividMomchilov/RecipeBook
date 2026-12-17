@@ -1,8 +1,6 @@
 import { motion } from "framer-motion";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear(); 
-
   return (
     <footer 
       className="bg-dark text-white py-4 mt-auto shadow-lg"

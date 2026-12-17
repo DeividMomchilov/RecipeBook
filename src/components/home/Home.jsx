@@ -27,6 +27,7 @@ export default function Home() {
   const [activeVideo, setActiveVideo] = useState(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- temporary fake loader; replaced by real fetch loading state in step b1
     setIsLoading(true);
     const timer = setTimeout(() => {
       setIsLoading(false);
